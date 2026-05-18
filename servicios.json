@@ -1,0 +1,61 @@
+[
+    {
+        "id":1,
+        "nombre":"Atención Médica",
+        "categoria":"Salud",
+        "descripcion":"Atención preventiva y control médico.",
+        "responsable":"Dr. Carlos Méndez",
+        "imagen":"salud.jpg",
+        "link":"salud.html"
+    },
+
+    {
+        "id":2,
+        "nombre":"Terapias Recreativas",
+        "categoria":"Recreación",
+        "descripcion":"Actividades recreativas y dinámicas.",
+        "responsable":"María González",
+        "imagen":"recreacion.jpg",
+        "link":"recreacion.html"
+    },
+
+    {
+        "id":3,
+        "nombre":"Seguridad Integral",
+        "categoria":"Seguridad",
+        "descripcion":"Protección y supervisión constante.",
+        "responsable":"José Ramírez",
+        "imagen":"seguintegral.jpg",
+        "link":"seguridad.html"
+    },
+
+    {
+        "id":4,
+        "nombre":"Nutrición Especializada",
+        "categoria":"Nutrición",
+        "descripcion":"Planes alimenticios saludables.",
+        "responsable":"Ana Torres",
+        "imagen":"nutricion.jpg",
+        "link":"nutricion.html"
+    },
+
+    {
+        "id":5,
+        "nombre":"Apoyo Emocional",
+        "categoria":"Atención emocional",
+        "descripcion":"Acompañamiento psicológico.",
+        "responsable":"Laura Jiménez",
+        "imagen":"emocional.jpg",
+        "link":"emocional.html"
+    },
+
+    {
+        "id":6,
+        "nombre":"Rehabilitación Física",
+        "categoria":"Rehabilitación",
+        "descripcion":"Ejercicios terapéuticos especializados.",
+        "responsable":"Kevin Mora",
+        "imagen":"rehabilitacion.jpg",
+        "link":"rehabilitacion.html"
+    }
+]

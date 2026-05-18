@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle del Servicio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+
+        <h1>Hogar de Larga Estancia</h1>
+
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            Inicio
+        </a>
+
+    </nav>
+
+</header>
+
+<!-- DETALLE -->
+
+<section class="detalle-container">
+    
+    <a href="index.html" class="btn-regresar">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    Volver al inicio
+
+</a>
+
+    <div class="detalle-card">
+
+        <!-- IMAGEN -->
+
+        <img id="detalle-img">
+
+        <!-- INFORMACION -->
+
+        <div class="detalle-info">
+
+            <span id="detalle-categoria"></span>
+
+            <h1 id="detalle-nombre"></h1>
+
+            <p id="detalle-descripcion"></p>
+
+            <!-- EXTRA -->
+
+            <div class="extra-info">
+
+                <h2>
+                    Información del Servicio
+                </h2>
+
+                <p id="detalle-extra"></p>
+
+            </div>
+
+            <!-- BENEFICIOS -->
+
+            <div class="beneficios">
+
+                <h2>
+                    Beneficios
+                </h2>
+
+                <ul id="beneficios-lista"></ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Hogar de Larga Estancia
+    </p>
+
+</footer>
+
+<!-- SCRIPT -->
+<script>
+
+/* OBTENER SERVICIO */
+
+const servicio = JSON.parse(
+    localStorage.getItem("servicioDetalle")
+);
+
+/* SI NO EXISTE */
+
+if(!servicio){
+
+    window.location.href = "index.html";
+}
+
+/* MOSTRAR DATOS */
+
+document.getElementById("detalle-img")
+.src = servicio.imagen;
+
+document.getElementById("detalle-categoria")
+.innerText = servicio.categoria;
+
+document.getElementById("detalle-nombre")
+.innerText = servicio.nombre;
+
+document.getElementById("detalle-descripcion")
+.innerText = servicio.descripcion;
+
+/* INFORMACION EXTRA */
+
+let informacion = "";
+
+let beneficios = [];
+
+/* SALUD */
+
+if(servicio.id === 1){
+
+    informacion =
+    "El servicio de atención médica ofrece supervisión profesional continua, controles preventivos y monitoreo constante de la salud física de las personas adultas mayores. Además, se realizan evaluaciones periódicas y control de medicamentos.";
+
+    beneficios = [
+        "Consultas médicas",
+        "Monitoreo constante",
+        "Atención preventiva",
+        "Control de medicamentos",
+        "Seguimiento médico"
+    ];
+}
+
+/* RECREACION */
+
+if(servicio.id === 2){
+
+    informacion =
+    "El área recreativa promueve actividades físicas y sociales que fortalecen la convivencia, la salud emocional y el bienestar mental de las personas adultas mayores.";
+
+    beneficios = [
+        "Juegos recreativos",
+        "Baile y música",
+        "Actividades grupales",
+        "Convivencia social",
+        "Ejercicios físicos"
+    ];
+}
+
+/* SEGURIDAD */
+
+if(servicio.id === 3){
+
+    informacion =
+    "El servicio de seguridad garantiza protección constante mediante vigilancia, protocolos preventivos y atención inmediata ante cualquier emergencia.";
+
+    beneficios = [
+        "Monitoreo permanente",
+        "Prevención de accidentes",
+        "Asistencia inmediata",
+        "Protocolos de emergencia",
+        "Ambiente seguro"
+    ];
+}
+
+/* NUTRICION */
+
+if(servicio.id === 4){
+
+    informacion =
+    "La nutrición se enfoca en ofrecer dietas balanceadas y personalizadas para mejorar la salud y calidad de vida de cada residente.";
+
+    beneficios = [
+        "Dietas saludables",
+        "Control alimenticio",
+        "Menús personalizados",
+        "Supervisión nutricional",
+        "Hidratación adecuada"
+    ];
+}
+
+/* EMOCIONAL */
+
+if(servicio.id === 5){
+
+    informacion =
+    "La atención emocional brinda apoyo psicológico y acompañamiento afectivo para fortalecer el bienestar emocional y mental.";
+
+    beneficios = [
+        "Apoyo emocional",
+        "Escucha activa",
+        "Acompañamiento",
+        "Bienestar mental",
+        "Integración social"
+    ];
+}
+
+/* REHABILITACION */
+
+if(servicio.id === 6){
+
+    informacion =
+    "El servicio de rehabilitación ayuda a recuperar movilidad y fortalecer capacidades físicas mediante terapias y ejercicios especializados.";
+
+    beneficios = [
+        "Fisioterapia",
+        "Ejercicios especializados",
+        "Movilidad física",
+        "Recuperación muscular",
+        "Terapias físicas"
+    ];
+}
+
+/* MOSTRAR INFORMACION */
+
+document.getElementById("detalle-extra")
+.innerText = informacion;
+
+/* MOSTRAR BENEFICIOS */
+
+const lista = document.getElementById("beneficios-lista");
+
+beneficios.forEach(item => {
+
+    lista.innerHTML += `
+        <li>${item}</li>
+    `;
+});
+
+</script>
+
+</body>
+</html>
